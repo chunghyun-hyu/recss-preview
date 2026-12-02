@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RECSS Lab — Option 2 (Obsidian Dark · High-Clarity Visuals)</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" />
+  <style>
+
+    :root {
+      --bg: #090C12;
+      --card-bg: #111622;
+      --surface: #151C2B;
+      --header-bg: rgba(9, 12, 18, 0.94);
+      --line: rgba(255, 255, 255, 0.12);
+      --ink: #E5E7EB;
+      --heading: #FFFFFF;
+      --muted: #9CA3AF;
+      --primary: #00B8FF;
+      --tab-active-ink: #06131F;
+      --accent: #38BDF8;
+      --accent-soft: #7DD3FC;
+      --btn-ink: #051322;
+      --metric-color: #38BDF8;
+      --ribbon-bg: linear-gradient(90deg, #0B111C, #111D30 55%, #07324F);
+      --brand-grad: linear-gradient(135deg, #0E4A84, #00B8FF);
+      --hero-bg: #070A10;
+      --hero-scrim: linear-gradient(90deg, rgba(5, 8, 14, 0.86) 0%, rgba(5, 8, 14, 0.56) 46%, rgba(5, 8, 14, 0.06) 78%, rgba(5, 8, 14, 0.0) 100%);
+      --side-bg: #0C111B;
+      --contact-bg: linear-gradient(135deg, #0D1422, #111E33);
+      --foot-bg: #05070B;
+      --hero-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+      --badge-bg: rgba(0, 184, 255, 0.15);
+      --badge-fg: #7DD3FC;
+      --chip-bg: rgba(255, 255, 255, 0.08);
+      --chip-fg: #D1D5DB;
+      --visual-bg: linear-gradient(145deg, #161E2E, #0D1320);
+      --visual-border: 1.5px dashed rgba(56, 189, 248, 0.36);
+      --visual-shadow: inset 0 0 28px rgba(0, 184, 255, 0.08);
+      --fc1: linear-gradient(180deg, rgba(6, 10, 18, 0.25), rgba(6, 10, 18, 0.82)), url('assets/hero_slide1.jpg');
+      --fc2: linear-gradient(180deg, rgba(6, 10, 18, 0.25), rgba(6, 10, 18, 0.82)), url('assets/hero_slide2.jpg');
+      --fc3: linear-gradient(180deg, rgba(6, 10, 18, 0.25), rgba(6, 10, 18, 0.82)), url('assets/hero_slide3.jpg');
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", "Malgun Gothic", sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.58;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; cursor: pointer; border: none; background: none; }
+
+    .recruit-bar {
+      background: var(--ribbon-bg);
+      color: #fff;
+      font-size: 13px;
+      padding: 9px 20px;
+      display: flex; align-items: center; justify-content: center; gap: 14px;
+      position: relative; z-index: 60;
+    }
+    .recruit-bar.hidden { display: none; }
+    .recruit-badge {
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.35);
+      font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+    }
+    .recruit-bar a { text-decoration: underline; font-weight: 600; }
+    .recruit-close { position: absolute; right: 16px; color: rgba(255,255,255,0.85); font-size: 12px; }
+
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: var(--header-bg);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-wrap {
+      max-width: 1200px; margin: 0 auto; padding: 0 20px; height: 72px;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .brand-mark {
+      width: 38px; height: 38px; border-radius: 10px; flex-shrink: 0;
+      background: var(--brand-grad); color: #fff; font-weight: 800; font-size: 14px;
+      display: grid; place-items: center;
+    }
+    .brand-text strong { display: block; font-size: 16px; font-weight: 800; color: var(--heading); line-height: 1.15; white-space: nowrap; }
+    .brand-text span { display: block; font-size: 10.5px; color: var(--muted); white-space: nowrap; }
+    nav ul { list-style: none; display: flex; align-items: center; gap: 16px; }
+    nav a { font-size: 13.5px; font-weight: 600; color: var(--ink); padding: 6px 0; transition: color 0.16s; white-space: nowrap; }
+    nav a:hover { color: var(--accent); }
+    .nav-cta {
+      background: var(--primary); color: var(--tab-active-ink, #fff); font-size: 13px; font-weight: 700;
+      padding: 8px 15px; border-radius: 999px; white-space: nowrap; flex-shrink: 0;
+    }
+    .hamburger {
+      display: none; width: 38px; height: 38px; border-radius: 8px;
+      border: 1px solid var(--line); color: var(--ink); align-items: center; justify-content: center; font-size: 18px;
+    }
+
+    .hero-section { max-width: 1200px; margin: 26px auto 0; padding: 0 24px; }
+    .hero-grid {
+      display: grid; grid-template-columns: 1.55fr 1fr;
+      border-radius: 20px; overflow: hidden;
+      box-shadow: var(--hero-shadow); min-height: 440px; border: 1px solid var(--line);
+    }
+    .hero-carousel {
+      position: relative; background: var(--hero-bg); color: #fff;
+      padding: 40px 38px 30px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden;
+    }
+    .hero-bg-layer { position: absolute; inset: 0; z-index: 0; overflow: hidden; }
+    .hero-bg-img {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; object-position: 84% center;
+      filter: brightness(1.16) contrast(1.06);
+      opacity: 0; transform: scale(1.02);
+      transition: opacity 0.55s ease, transform 0.7s ease;
+    }
+    .hero-bg-img.active { opacity: 1; transform: scale(1); }
+    .hero-scrim { position: absolute; inset: 0; background: var(--hero-scrim); }
+    .hero-slide { display: none; position: relative; z-index: 2; color: #FFFFFF; }
+    .hero-slide.active { display: block; animation: fadeIn 0.18s ease-out; }
+    @keyframes fadeIn { from { opacity: 0.72; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
+    .hero-kicker { display: inline-block; font-size: 11.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-soft); margin-bottom: 10px; }
+    .hero-carousel h1 { font-size: 29px; line-height: 1.24; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 12px; max-width: 430px; color: #FFFFFF; text-shadow: 0 2px 16px rgba(0,0,0,0.65); }
+    .hero-carousel p { font-size: 14px; color: rgba(255,255,255,0.92); max-width: 400px; margin-bottom: 20px; text-shadow: 0 1px 12px rgba(0,0,0,0.65); }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn-primary { background: var(--accent); color: var(--btn-ink); font-weight: 800; font-size: 14px; padding: 11px 20px; border-radius: 10px; }
+    .btn-ghost { border: 1px solid rgba(255,255,255,0.42); background: rgba(0,0,0,0.22); backdrop-filter: blur(6px); color: #fff; font-weight: 600; font-size: 14px; padding: 11px 18px; border-radius: 10px; }
+
+    .carousel-controls { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; margin-top: 24px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.18); }
+    .carousel-dots { display: flex; gap: 8px; }
+    .dot { width: 22px; height: 4px; border-radius: 4px; background: rgba(255,255,255,0.34); }
+    .dot.active { background: var(--accent); width: 40px; }
+    .carousel-nav { display: flex; align-items: center; gap: 10px; font-size: 13px; color: rgba(255,255,255,0.9); }
+    .carousel-btn { width: 32px; height: 32px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.4); background: rgba(0,0,0,0.28); color: #fff; display: grid; place-items: center; }
+
+    /* Option 3 Interactive Fuel Cell Cutaway & AI Digital-Twin Hero */
+    .motion-hero { padding: 24px 26px 20px; gap: 12px; }
+    .motion-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; position: relative; z-index: 2; }
+    .motion-head-left h1 { font-size: 21px; line-height: 1.22; margin-bottom: 0; max-width: 460px; }
+    .motion-head-left .hero-kicker { margin-bottom: 4px; font-size: 10.8px; }
+    .mode-switch { display: inline-flex; background: rgba(255,255,255,0.08); border: 1px solid rgba(125,211,252,0.28); border-radius: 999px; padding: 3px; gap: 3px; flex-shrink: 0; }
+    .mode-btn { font-size: 11.2px; font-weight: 700; color: #CBD5E1; padding: 5px 11px; border-radius: 999px; transition: all 0.16s; }
+    .mode-btn.active { background: #38BDF8; color: #051326; }
+    .fc-stage {
+      position: relative; z-index: 2;
+      background: rgba(5, 15, 30, 0.72);
+      border: 1px solid rgba(125, 211, 252, 0.24);
+      border-radius: 14px; overflow: hidden;
+    }
+    #fcCanvas { display: block; width: 100%; height: 246px; cursor: crosshair; }
+    .fc-diag-pill {
+      display: flex; align-items: center; gap: 8px;
+      padding: 7px 12px; font-size: 11.5px; color: #E0F2FE;
+      background: rgba(6, 20, 40, 0.88);
+      border-top: 1px solid rgba(125, 211, 252, 0.18);
+    }
+    .diag-dot { width: 7px; height: 7px; border-radius: 50%; background: #34D399; box-shadow: 0 0 8px #34D399; flex-shrink: 0; }
+    .load-control {
+      position: relative; z-index: 2;
+      background: rgba(6, 18, 36, 0.78);
+      border: 1px solid rgba(125, 211, 252, 0.30);
+      backdrop-filter: blur(8px);
+      border-radius: 12px;
+      padding: 10px 14px;
+    }
+    .load-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12px; margin-bottom: 6px; flex-wrap: wrap; }
+    .load-meta span { color: #7DD3FC; font-weight: 700; }
+    .load-meta strong { color: #FDE68A; font-size: 11.8px; }
+    #loadSlider { width: 100%; accent-color: #38BDF8; cursor: pointer; }
+    .motion-footer-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 8px; flex-wrap: wrap; }
+    .fc-legend { display: flex; gap: 10px; flex-wrap: wrap; font-size: 10.8px; color: #CBD5E1; }
+    .fc-legend span { display: inline-flex; align-items: center; gap: 4px; }
+    .fc-legend i { display: inline-block; width: 7px; height: 7px; border-radius: 50%; }
+    .hero-actions-mini { display: flex; gap: 8px; }
+    .btn-primary-sm { background: #38BDF8; color: #051326; font-weight: 800; font-size: 11.8px; padding: 6px 12px; border-radius: 8px; }
+    .btn-ghost-sm { border: 1px solid rgba(255,255,255,0.34); color: #fff; font-weight: 600; font-size: 11.8px; padding: 6px 11px; border-radius: 8px; }
+
+    .hero-side {
+      background: var(--side-bg); color: #F8FAFC;
+      padding: 32px 30px; display: flex; flex-direction: column; justify-content: space-between; gap: 22px;
+    }
+    .side-label { font-size: 11.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-soft); margin-bottom: 12px; display: flex; justify-content: space-between; }
+    .side-more { color: #94A3B8; font-weight: 500; }
+    .hot-list { display: flex; flex-direction: column; gap: 13px; }
+    .hot-item { padding-bottom: 11px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .hot-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .hot-item small { display: block; font-size: 11px; color: #94A3B8; margin-bottom: 2px; }
+    .hot-item p { font-size: 13.8px; font-weight: 600; color: #F1F5F9; line-height: 1.38; }
+    .side-contact { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; padding: 15px 17px; font-size: 12.8px; color: #CBD5E1; }
+    .side-contact strong { color: #fff; display: block; margin-bottom: 3px; font-size: 13.8px; }
+
+    .metrics-strip { max-width: 1200px; margin: 22px auto 0; padding: 0 24px; }
+    .metrics-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .metric-card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 19px 21px; }
+    .metric-card strong { display: block; font-size: 27px; font-weight: 800; color: var(--metric-color); line-height: 1.15; }
+    .metric-card span { font-size: 12.8px; color: var(--muted); font-weight: 500; }
+
+    section.block { max-width: 1200px; margin: 72px auto 0; padding: 0 24px; }
+    .sec-head { margin-bottom: 24px; }
+    .sec-kicker { font-size: 11.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 5px; }
+    .sec-head h2 { font-size: 27px; font-weight: 800; color: var(--heading); letter-spacing: -0.02em; }
+    .sec-sub { font-size: 14px; color: var(--muted); margin-top: 4px; }
+
+    .pill-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+    .pill-tab {
+      padding: 8px 17px; border-radius: 999px; font-size: 13.2px; font-weight: 600;
+      color: var(--muted); background: var(--surface); border: 1px solid var(--line); transition: all 0.16s;
+    }
+    .pill-tab.active { background: var(--primary); color: var(--tab-active-ink, #fff); border-color: var(--primary); }
+
+    .research-panel {
+      display: none; grid-template-columns: 1.25fr 1fr; gap: 30px;
+      background: var(--card-bg); border: 1px solid var(--line); border-radius: 18px; padding: 32px; align-items: center;
+    }
+    .research-panel.active { display: grid; }
+    .research-panel h3 { font-size: 21px; font-weight: 800; color: var(--heading); margin-bottom: 10px; }
+    .research-panel p { font-size: 14.2px; color: var(--muted); margin-bottom: 16px; }
+    .rep-papers { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 15px 17px; }
+    .rep-papers h4 { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); margin-bottom: 8px; }
+    .rep-papers ul { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+    .rep-papers li { font-size: 13px; color: var(--ink); line-height: 1.45; }
+    .rep-papers li span { color: var(--accent); font-weight: 700; }
+    .research-visual {
+      background: var(--visual-bg, var(--surface));
+      border: var(--visual-border, 1.5px dashed var(--line));
+      box-shadow: var(--visual-shadow, none);
+      border-radius: 14px; min-height: 250px;
+    }
+
+    .pub-cat-panel { display: none; }
+    .pub-cat-panel.active { display: block; }
+    .featured-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 24px; }
+    .feat-card { border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--card-bg); display: flex; flex-direction: column; }
+    .feat-cover { height: 122px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; color: #fff; background-size: cover; background-position: center; }
+    .feat-cover.c1 { background: var(--fc1); background-size: cover; background-position: center; }
+    .feat-cover.c2 { background: var(--fc2); background-size: cover; background-position: center; }
+    .feat-cover.c3 { background: var(--fc3); background-size: cover; background-position: center; }
+    .feat-journal { font-size: 11px; font-weight: 700; background: rgba(6,12,24,0.55); border: 1px solid rgba(255,255,255,0.22); backdrop-filter: blur(6px); padding: 3px 10px; border-radius: 999px; align-self: flex-start; }
+    .feat-body { padding: 16px; }
+    .feat-body h4 { font-size: 14px; font-weight: 700; color: var(--heading); margin-bottom: 6px; line-height: 1.4; }
+    .feat-body p { font-size: 12.2px; color: var(--muted); }
+
+    .pub-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+    .pub-search { display: flex; align-items: center; gap: 8px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 8px 14px; min-width: 260px; }
+    .pub-search input { border: none; background: transparent; outline: none; font: inherit; font-size: 13.2px; color: var(--ink); width: 100%; }
+    .pub-count { font-size: 12.8px; color: var(--muted); font-weight: 600; margin-bottom: 10px; }
+    .pub-list { display: flex; flex-direction: column; gap: 11px; }
+    .pub-item { border: 1px solid var(--line); border-radius: 14px; padding: 16px 20px; background: var(--card-bg); display: grid; grid-template-columns: 52px 1fr auto; gap: 16px; align-items: center; }
+    .pub-year-badge { width: 52px; height: 52px; border-radius: 11px; background: var(--badge-bg); color: var(--badge-fg); font-weight: 800; font-size: 13.5px; display: grid; place-items: center; }
+    .pub-meta h4 { font-size: 14.5px; font-weight: 700; color: var(--heading); margin-bottom: 4px; }
+    .pub-journal { font-size: 12.8px; font-weight: 600; color: var(--accent); margin-bottom: 7px; }
+    .author-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+    .chip { font-size: 11.2px; padding: 2px 8px; border-radius: 6px; background: var(--chip-bg); color: var(--chip-fg); }
+    .chip.pi { background: var(--badge-bg); color: var(--badge-fg); font-weight: 700; }
+    .doi-btn { font-size: 12.2px; font-weight: 700; color: var(--accent); border: 1px solid var(--accent); padding: 6px 13px; border-radius: 8px; white-space: nowrap; }
+
+    .member-panel { display: none; }
+    .member-panel.active { display: block; }
+    .pi-card { display: grid; grid-template-columns: 190px 1fr; gap: 26px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 26px; }
+    .pi-avatar { width: 190px; height: 210px; border-radius: 13px; background: var(--brand-grad); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 700; font-size: 14.5px; gap: 6px; }
+    .pi-info h3 { font-size: 21px; font-weight: 800; color: var(--heading); }
+    .pi-info .role { font-size: 13.8px; color: var(--accent); font-weight: 700; margin-bottom: 10px; }
+    .pi-contact { font-size: 13.5px; color: var(--muted); }
+    .pi-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 14px; font-size: 13.2px; color: var(--muted); }
+    .pi-cols strong { display: block; color: var(--heading); margin-bottom: 5px; }
+
+    .members-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .m-card { border: 1px solid var(--line); border-radius: 14px; padding: 16px; background: var(--card-bg); display: flex; flex-direction: column; gap: 9px; }
+    .m-top { display: flex; align-items: center; gap: 11px; }
+    .m-avatar { width: 48px; height: 48px; border-radius: 11px; background: var(--badge-bg); color: var(--badge-fg); font-weight: 800; font-size: 14px; display: grid; place-items: center; }
+    .m-card h4 { font-size: 14.5px; font-weight: 700; color: var(--heading); }
+    .m-card .deg { font-size: 11.8px; color: var(--muted); }
+    .m-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+    .m-tag { font-size: 10.8px; color: var(--badge-fg); background: var(--badge-bg); padding: 2px 8px; border-radius: 999px; font-weight: 600; }
+
+    .alumni-banner { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 24px; }
+    .alumni-banner h3 { font-size: 18px; color: var(--heading); margin-bottom: 4px; }
+    .alumni-banner p { font-size: 13.5px; color: var(--muted); }
+    .alumni-logos { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 14px; }
+    .org-pill { padding: 7px 15px; border-radius: 9px; background: var(--card-bg); border: 1px solid var(--line); font-size: 12.8px; font-weight: 700; color: var(--heading); }
+
+    .fac-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .fac-card { border: 1px solid var(--line); border-radius: 14px; padding: 18px; background: var(--card-bg); display: flex; flex-direction: column; gap: 7px; }
+    .fac-cat { font-size: 10.8px; font-weight: 700; color: var(--accent); text-transform: uppercase; }
+    .fac-card h4 { font-size: 15px; font-weight: 700; color: var(--heading); }
+    .fac-card p { font-size: 12.8px; color: var(--muted); }
+
+    .lec-box { display: none; border: 1px solid var(--line); border-radius: 14px; background: var(--card-bg); overflow: hidden; }
+    .lec-box.active { display: block; }
+    .lec-row { display: grid; grid-template-columns: 74px 1fr auto; gap: 14px; align-items: center; padding: 15px 20px; border-bottom: 1px solid var(--line); font-size: 13.8px; }
+    .lec-row:last-child { border-bottom: none; }
+    .lec-code { font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 6px; text-align: center; background: var(--badge-bg); color: var(--badge-fg); }
+    .lec-title { font-weight: 600; color: var(--heading); }
+    .lec-date { font-size: 12.5px; color: var(--accent); font-weight: 700; }
+
+    .news-life-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 22px; }
+    .news-box { border: 1px solid var(--line); border-radius: 16px; padding: 22px; background: var(--card-bg); }
+    .news-box h3 { font-size: 16.5px; color: var(--heading); margin-bottom: 8px; }
+    .news-row { display: flex; gap: 13px; padding: 11px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+    .news-row:last-child { border-bottom: none; }
+    .news-date { font-size: 12px; font-weight: 700; color: var(--accent); white-space: nowrap; }
+    .news-title { font-size: 13.8px; color: var(--ink); }
+    .gallery-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .gal-card { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--card-bg); }
+    .gal-thumb { aspect-ratio: 16/10; background: var(--surface); border-bottom: 1px dashed var(--line); display: grid; place-items: center; color: var(--muted); font-weight: 700; font-size: 12.5px; text-align: center; padding: 10px; }
+    .gal-cap { padding: 12px 14px; font-size: 13.2px; font-weight: 700; color: var(--heading); }
+    .gal-cap small { display: block; color: var(--muted); font-weight: 400; font-size: 11.5px; margin-top: 2px; }
+
+    .contact-banner {
+      background: var(--contact-bg); color: #fff; border-radius: 20px; padding: 36px;
+      display: grid; grid-template-columns: 1.2fr 1fr; gap: 28px; align-items: center;
+      border: 1px solid var(--line);
+    }
+    .contact-banner h2 { font-size: 25px; font-weight: 800; margin-bottom: 8px; }
+    .contact-banner p { font-size: 14px; color: rgba(255,255,255,0.85); margin-bottom: 16px; }
+    .contact-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .c-mini { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.16); border-radius: 12px; padding: 15px; font-size: 12.8px; color: #E2E8F0; }
+    .c-mini strong { display: block; color: #fff; font-size: 13.8px; margin-bottom: 4px; }
+
+    footer { margin-top: 68px; background: var(--foot-bg); color: #94A3B8; padding: 32px 24px; font-size: 12.8px; border-top: 1px solid var(--line); }
+    .foot-inner { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px; }
+    .foot-inner strong { color: #F8FAFC; }
+
+    @media (max-width: 960px) {
+      .hero-grid, .research-panel, .news-life-grid, .contact-banner, .pi-card { grid-template-columns: 1fr; }
+      .metrics-grid, .members-grid { grid-template-columns: repeat(2, 1fr); }
+      .featured-grid, .fac-grid { grid-template-columns: 1fr; }
+      nav ul, .nav-cta { display: none; }
+      nav.open ul { display: flex; flex-direction: column; position: absolute; top: 72px; left: 0; right: 0; background: var(--card-bg); padding: 16px 24px; border-bottom: 1px solid var(--line); gap: 12px; }
+      .hamburger { display: inline-flex; }
+      .pub-item { grid-template-columns: 1fr; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Top Dismissible Recruiting Ribbon -->
+  <div class="recruit-bar" id="recruitBar">
+    <span class="recruit-badge">RECRUITING</span>
+    <span>Recruiting 2027 M.S., Ph.D., Integrated Ph.D. &amp; Undergraduate Interns — <a href="#contact">Apply Now</a></span>
+    <button class="recruit-close" onclick="document.getElementById('recruitBar').classList.add('hidden')" aria-label="Close"><span>Hide today</span> ✕</button>
+  </div>
+
+  <!-- Sticky Single-Row Navbar (Meeting Consensus: Includes Lectures!) -->
+  <header>
+    <div class="nav-wrap">
+      <a href="#top" class="brand">
+        <div class="brand-mark">HY</div>
+        <div class="brand-text">
+          <strong>RECSS LAB</strong>
+          <span>Hanyang Univ. · Energy Conversion Lab</span>
+        </div>
+      </a>
+      <nav id="mainNav">
+        <ul>
+          <li><a href="#research">Research</a></li>
+          <li><a href="#publications">Publications</a></li>
+          <li><a href="#members">Members</a></li>
+          <li><a href="#facilities">Facilities</a></li>
+          <li><a href="#lectures">Lectures</a></li>
+          <li><a href="#news">News &amp; Life</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <a href="#contact" class="nav-cta">Join Us →</a>
+      <button class="hamburger" onclick="document.getElementById('mainNav').classList.toggle('open')" aria-label="Menu">☰</button>
+    </div>
+  </header>
+
+  <!-- Asymmetric Split Hero (Same Architecture across all 3 Options) -->
+  <div class="hero-section" id="top">
+    <div class="hero-grid">
+      
+      <div class="hero-carousel" id="heroCarousel">
+        <div class="hero-bg-layer">
+          <img class="hero-bg-img active" src="assets/hero_slide3.jpg" alt="Intense Pulsed Light photonic sintering on a ceramic thin-film surface" />
+          <img class="hero-bg-img" src="assets/hero_slide2.jpg" alt="TEM materials analysis and thermal-fluid simulation" />
+          <img class="hero-bg-img" src="assets/hero_slide1.jpg" alt="Hydrogen mobility, all-solid-state battery, and stationary fuel cell power" />
+          <div class="hero-scrim"></div>
+        </div>
+
+        <div class="hero-slide active">
+          <span class="hero-kicker">01 · Process Innovation</span>
+          <h1>Electrochemical-Mechanical Process Innovation</h1>
+          <p>Millisecond Intense Pulsed Light (IPL) photonic sintering to engineer ceramic electrodes and solid-electrolyte surfaces with precision.</p>
+          <div class="hero-actions">
+            <a href="#research" class="btn-primary">Explore Research</a>
+            <a href="#facilities" class="btn-ghost">Lab Facilities</a>
+          </div>
+        </div>
+        <div class="hero-slide">
+          <span class="hero-kicker">02 · Characterization &amp; Simulation</span>
+          <h1>Materials Analysis &amp; Thermal-Fluid Simulation</h1>
+          <p>Coupling nanoscale microscopy (TEM) with Ansys multiphysics thermal-fluid modeling to bridge material interfaces and cell performance.</p>
+          <div class="hero-actions">
+            <a href="#publications" class="btn-primary">Publications</a>
+            <a href="#research" class="btn-ghost">Research Areas</a>
+          </div>
+        </div>
+        <div class="hero-slide">
+          <span class="hero-kicker">03 · Energy Systems</span>
+          <h1>Research Applications</h1>
+          <p>Translating electrochemical innovations into hydrogen-electric mobility, all-solid-state batteries, and stationary fuel cell power systems.</p>
+          <div class="hero-actions">
+            <a href="#research" class="btn-primary">Applications</a>
+            <a href="#contact" class="btn-ghost">Join RECSS Lab</a>
+          </div>
+        </div>
+
+        <div class="carousel-controls">
+          <div class="carousel-dots">
+            <button class="dot active" onclick="goSlide(0)" aria-label="Slide 1"></button>
+            <button class="dot" onclick="goSlide(1)" aria-label="Slide 2"></button>
+            <button class="dot" onclick="goSlide(2)" aria-label="Slide 3"></button>
+          </div>
+          <div class="carousel-nav">
+            <span id="slideCounter">01 / 03</span>
+            <button class="carousel-btn" onclick="stepSlide(-1)" aria-label="Prev">‹</button>
+            <button class="carousel-btn" onclick="stepSlide(1)" aria-label="Next">›</button>
+          </div>
+        </div>
+      </div>
+
+
+      <aside class="hero-side">
+        <div>
+          <div class="side-label">
+            <span>Hot Issue</span>
+            <a href="#news" class="side-more">More →</a>
+          </div>
+          <div class="hot-list">
+            <div class="hot-item">
+              <a href="#publications">
+                <small>2026 · Journal of Materials Chemistry A</small>
+                <p>Two-stage degradation pathways decoded in sulfide all-solid-state batteries</p>
+              </a>
+            </div>
+            <div class="hot-item">
+              <a href="#research">
+                <small>2026.08 · National R&amp;D Grant</small>
+                <p>Selected for IITP AX-AI Fusion Graduate School &amp; BRL Core Research Grants</p>
+              </a>
+            </div>
+            <div class="hot-item">
+              <a href="#contact">
+                <small>2026.12 · Open Positions</small>
+                <p>Recruiting M.S., Ph.D. &amp; Undergraduate Interns for 2027</p>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="side-contact">
+          <strong>Contact RECSS Lab</strong>
+          Koo Jakyum Mechanical Eng. Bldg. #703 (Lab) / #808 (Prof. Office)<br />
+          ybkim@hanyang.ac.kr · +82-2-2220-0544
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Metrics Strip -->
+  <div class="metrics-strip">
+    <div class="metrics-grid">
+      <div class="metric-card"><strong>120+</strong><span>Peer-Reviewed SCI(E) Papers</span></div>
+      <div class="metric-card"><strong>30+</strong><span>In-House Fabrication &amp; Test Rigs</span></div>
+      <div class="metric-card"><strong>4 Pillars</strong><span>PEMFC · SOFC · ASSB · AI-Energy</span></div>
+      <div class="metric-card"><strong>Global</strong><span>Faculty &amp; Industry Alumni Network</span></div>
+    </div>
+  </div>
+
+  <!-- 1. Research Areas FIRST (Concise Text + Ongoing Projects/Published Only + Blank Image Box) -->
+  <section class="block" id="research">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">Our Research</div>
+        <h2>Core Research Areas</h2>
+        <p class="sec-sub">Four core research domains with ongoing funded projects and published highlights.</p>
+      </div>
+    </div>
+
+    <div class="pill-tabs" role="tablist">
+      <button class="pill-tab active" onclick="switchResearch('pemfc', this)">PEMFC &amp; CFD / AI</button>
+      <button class="pill-tab" onclick="switchResearch('sofc', this)">Thin-Film SOFC / SOEC</button>
+      <button class="pill-tab" onclick="switchResearch('assb', this)">All-Solid-State Batteries</button>
+      <button class="pill-tab" onclick="switchResearch('grid', this)">Hydrogen &amp; Smart Grid</button>
+    </div>
+
+    <div class="research-panel active" id="res-pemfc">
+      <div>
+        <h3>PEMFC Mass Transport &amp; AI Prognostics</h3>
+        <p>Combining 3D multiphysics CFD and AI-driven degradation diagnostics to optimize mass transport and durability in high-power hydrogen fuel cell stacks.</p>
+        <div class="rep-papers">
+          <h4>Related Projects &amp; Published Works</h4>
+          <ul>
+            <li><span>[IITP-AX · Ongoing]</span> Hydrogen Fuel Cell Stack Optimization &amp; AI Remaining Useful Life Prediction (with Mona Electric &amp; Green E&amp;S)</li>
+            <li><span>[RISE · Ongoing]</span> Future Mobility Hydrogen Fuel Cell &amp; Clean Energy System Technology Development</li>
+            <li><span>[IJPEM-GT · Published]</span> Selective-Patterned GDL Thickness Optimization in PEMFC — J. Son, F. B. Prinz, Y.-B. Kim</li>
+          </ul>
+        </div>
+      </div>
+      <div class="research-visual" aria-label="Image placeholder"></div>
+    </div>
+
+    <div class="research-panel" id="res-sofc">
+      <div>
+        <h3>Thin-Film SOFC / SOEC &amp; Flash Sintering</h3>
+        <p>Atomic layer deposition (ALD), sputtering, and millisecond flash sintering (IPL) for high-efficiency intermediate/low-temperature ceramic fuel and electrolysis cells.</p>
+        <div class="rep-papers">
+          <h4>Related Projects &amp; Programs</h4>
+          <ul>
+            <li><span>[BRL · Ongoing]</span> Basic Research Laboratory for Next-Generation Thin-Film Solid Oxide Energy Conversion &amp; Storage</li>
+            <li><span>[KETEP Next-Gen Leader · Ongoing]</span> Thin-Film Ceramic Energy Cells &amp; ALD Interfacial Engineering</li>
+            <li><span>[Future Hydrogen · Ongoing]</span> High-Efficiency Solid Oxide Cell Photonic Sintering &amp; Performance for Green Hydrogen</li>
+          </ul>
+        </div>
+      </div>
+      <div class="research-visual" aria-label="Image placeholder"></div>
+    </div>
+
+    <div class="research-panel" id="res-assb">
+      <div>
+        <h3>Sulfide All-Solid-State Batteries (ASSB)</h3>
+        <p>Elucidating chemo-mechanical degradation at Ni-rich cathode and sulfide solid-electrolyte interfaces to engineer high-safety all-solid-state batteries.</p>
+        <div class="rep-papers">
+          <h4>Related Projects &amp; Published Works</h4>
+          <ul>
+            <li><span>[J. Mater. Chem. A · 2026]</span> Decoding two-stage degradation pathways in sulfide ASSBs with Ni-rich cathodes — S. Kim et al., Y.-B. Kim</li>
+            <li><span>[Battery Dept. · Ongoing]</span> Cathode–Solid Electrolyte Interfacial Stabilization for Next-Gen ASSBs</li>
+            <li><span>[Hanumul · Ongoing]</span> Fundamental Study on Degradation in High-Durability Solid-State Energy Storage</li>
+          </ul>
+        </div>
+      </div>
+      <div class="research-visual" aria-label="Image placeholder"></div>
+    </div>
+
+    <div class="research-panel" id="res-grid">
+      <div>
+        <h3>Hydrogen Mobility &amp; Smart Energy Grid</h3>
+        <p>Integrating hydrogen fuel cells, water electrolysis, renewable microgrids, and mobility energy management systems (EMS) for carbon neutrality.</p>
+        <div class="rep-papers">
+          <h4>Active Industry &amp; National Programs</h4>
+          <ul>
+            <li><span>[IITP-AX · Ongoing]</span> Industry–Academia Joint Project on AI-Enabled Hydrogen Stack Diagnostics &amp; Energy Systems</li>
+            <li><span>[RISE / Green Campus · Ongoing]</span> Clean Hydrogen Energy Conversion &amp; Smart Microgrid Modeling</li>
+          </ul>
+        </div>
+      </div>
+      <div class="research-visual" aria-label="Image placeholder"></div>
+    </div>
+  </section>
+
+  <!-- 2. Publications (Journal / Patent / Conference Sub-tabs + Year Filter + Search, Published Only!) -->
+  <section class="block" id="publications">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">Academic Impact</div>
+        <h2>Publications, Patents &amp; Conferences</h2>
+        <p class="sec-sub">Browse international and domestic journal articles, patents, and conference presentations by category, year, or keyword.</p>
+      </div>
+    </div>
+
+    <!-- Category Sub-tabs (Meeting consensus: Journal / Patent / Conference) -->
+    <div class="pill-tabs" id="pubCatTabs" style="margin-bottom:16px;">
+      <button class="pill-tab active" onclick="switchPubCat('journal', this)">Journals (120+)</button>
+      <button class="pill-tab" onclick="switchPubCat('patent', this)">Patents</button>
+      <button class="pill-tab" onclick="switchPubCat('conference', this)">Conferences</button>
+    </div>
+
+    <div id="pub-cat-journal" class="pub-cat-panel active">
+      <div class="featured-grid">
+        <article class="feat-card">
+          <div class="feat-cover c1"><span class="feat-journal">J. Mater. Chem. A · 2026</span><strong>Publication #120</strong></div>
+          <div class="feat-body">
+            <h4>Decoding two-stage degradation pathways in sulfide all-solid-state batteries with Ni-rich cathodes</h4>
+            <p>S. Kim, M. Kim, J. Lee, H. Ahn, I. Song, ..., Y.-B. Kim*</p>
+          </div>
+        </article>
+        <article class="feat-card">
+          <div class="feat-cover c2"><span class="feat-journal">IJPEM-GT · 2025</span><strong>Publication #119</strong></div>
+          <div class="feat-body">
+            <h4>Optimizing Thickness of Selective-Patterned Gas Diffusion Layers in PEMFC Through Numerical Analysis</h4>
+            <p>J. Son, F. B. Prinz, Y.-B. Kim*</p>
+          </div>
+        </article>
+        <article class="feat-card">
+          <div class="feat-cover c3"><span class="feat-journal">J. Power Sources · 2024</span><strong>Featured Archive</strong></div>
+          <div class="feat-body">
+            <h4>Atomic layer deposited interfacial buffer layers for durable intermediate-temperature SOFCs</h4>
+            <p>M. Koo, J. Yoon, Y.-B. Kim*</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="pub-toolbar">
+        <div class="pill-tabs" style="margin-bottom:0;" id="yearTabs">
+          <button class="pill-tab active" onclick="filterYear('all', this)">All</button>
+          <button class="pill-tab" onclick="filterYear('2026', this)">2026</button>
+          <button class="pill-tab" onclick="filterYear('2025', this)">2025</button>
+          <button class="pill-tab" onclick="filterYear('2024', this)">2024</button>
+        </div>
+        <div class="pub-search">
+          <span>🔍</span>
+          <input type="text" id="pubSearchInput" placeholder="Search title, author, journal..." oninput="renderPubs()" />
+        </div>
+      </div>
+      <div class="pub-count" id="pubCount"></div>
+      <div class="pub-list" id="pubList"></div>
+    </div>
+
+    <div id="pub-cat-patent" class="pub-cat-panel">
+      <div class="pub-list">
+        <article class="pub-item">
+          <div class="pub-year-badge">KR</div>
+          <div class="pub-meta">
+            <h4>Slope-Rib Bipolar Plate and Gradient-Porosity Gas Diffusion Layer Architecture for High-Performance PEMFCs</h4>
+            <div class="pub-journal">Korean Patent Application &amp; Registration Archive</div>
+            <div class="author-chips"><span class="chip pi">Young-Beom Kim*</span><span class="chip">RECSS Lab Inventors</span></div>
+          </div>
+          <span class="doi-btn">Archive</span>
+        </article>
+        <article class="pub-item">
+          <div class="pub-year-badge">KR</div>
+          <div class="pub-meta">
+            <h4>Fabrication Method of Bilayer Electrolyte for Solid Oxide Fuel Cells via Flash Light Sintering</h4>
+            <div class="pub-journal">Korean Patent Application &amp; Registration Archive</div>
+            <div class="author-chips"><span class="chip pi">Young-Beom Kim*</span><span class="chip">RECSS Lab Inventors</span></div>
+          </div>
+          <span class="doi-btn">Archive</span>
+        </article>
+      </div>
+    </div>
+
+    <div id="pub-cat-conference" class="pub-cat-panel">
+      <div class="pub-list">
+        <article class="pub-item">
+          <div class="pub-year-badge">2026</div>
+          <div class="pub-meta">
+            <h4>International &amp; Domestic Conference Presentations (ECS · KSME · Korean Hydrogen &amp; New Energy Society)</h4>
+            <div class="pub-journal">Oral &amp; Poster Presentation Abstracts and Proceedings Archive</div>
+            <div class="author-chips"><span class="chip">Abstract PDF</span><span class="chip">Poster Archive</span><span class="chip pi">RECSS Team</span></div>
+          </div>
+          <span class="doi-btn">Abstract</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Members -->
+  <section class="block" id="members">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">People</div>
+        <h2>RECSS Lab Members</h2>
+      </div>
+    </div>
+    <div class="pill-tabs">
+      <button class="pill-tab active" onclick="switchMemberTab('prof', this)">Professor</button>
+      <button class="pill-tab" onclick="switchMemberTab('current', this)">Current Members</button>
+      <button class="pill-tab" onclick="switchMemberTab('alumni', this)">Alumni &amp; Careers</button>
+    </div>
+
+    <div class="member-panel active" id="mem-prof">
+      <div class="pi-card">
+        <div class="pi-avatar">
+          <div style="font-size:30px;">👨‍🏫</div>
+          <div>Prof. Young-Beom Kim</div>
+          <small style="opacity:0.8;">Professor</small>
+        </div>
+        <div class="pi-info">
+          <h3>Young-Beom Kim, Ph.D.</h3>
+          <div class="role">Professor, Department of Mechanical Engineering, Hanyang University</div>
+          <p class="pi-contact">Koo Jakyum Mechanical Engineering Bldg. #808 (Prof. Office) · ybkim@hanyang.ac.kr · +82-2-2220-0544</p>
+          <div class="pi-cols">
+            <div>
+              <strong>Education &amp; Experience</strong>
+              • Ph.D. in Mechanical Engineering (Minor: Materials Science &amp; Eng.), Stanford Univ.<br />
+              • Professor, Hanyang University (2012 – Present)
+            </div>
+            <div>
+              <strong>Research Interests</strong>
+              • PEMFC · SOFC / SOEC · All-Solid-State Batteries<br />
+              • Thin-Film Nanofabrication (ALD / Flash Sintering) · Multiphysics CFD &amp; AI-PHM
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="member-panel" id="mem-current">
+      <div class="members-grid">
+        <div class="m-card"><div class="m-top"><div class="m-avatar">JL</div><div><h4>Jonghyuk Lee</h4><div class="deg">Postdoctoral Researcher</div></div></div><div class="m-tags"><span class="m-tag">#ASSB</span><span class="m-tag">#Electrochemistry</span></div></div>
+        <div class="m-card"><div class="m-top"><div class="m-avatar">CK</div><div><h4>Chunghyun Kim</h4><div class="deg">Integrated Ph.D.</div></div></div><div class="m-tags"><span class="m-tag">#PEMFC</span><span class="m-tag">#3D-CFD</span><span class="m-tag">#AI-PHM</span></div></div>
+        <div class="m-card"><div class="m-top"><div class="m-avatar">SP</div><div><h4>Seonggeun Park</h4><div class="deg">Ph.D. Candidate</div></div></div><div class="m-tags"><span class="m-tag">#PEMFC</span><span class="m-tag">#Stack</span></div></div>
+        <div class="m-card"><div class="m-top"><div class="m-avatar">MK</div><div><h4>Miju Koo</h4><div class="deg">Ph.D. Candidate</div></div></div><div class="m-tags"><span class="m-tag">#SOFC</span><span class="m-tag">#ALD</span></div></div>
+        <div class="m-card"><div class="m-top"><div class="m-avatar">SK</div><div><h4>Sunmin Kim</h4><div class="deg">Ph.D. Candidate</div></div></div><div class="m-tags"><span class="m-tag">#ASSB</span><span class="m-tag">#Flash-Sintering</span></div></div>
+        <div class="m-card"><div class="m-top"><div class="m-avatar">MK</div><div><h4>Minji Kim</h4><div class="deg">Ph.D. Candidate</div></div></div><div class="m-tags"><span class="m-tag">#ASSB</span><span class="m-tag">#TEM</span></div></div>
+        <div class="m-card"><div class="m-top"><div class="m-avatar">JP</div><div><h4>Juyoung Park</h4><div class="deg">Graduate Researcher</div></div></div><div class="m-tags"><span class="m-tag">#PEMFC</span><span class="m-tag">#CFD</span><span class="m-tag">#HPC</span></div></div>
+        <div class="m-card"><div class="m-top"><div class="m-avatar">JJ</div><div><h4>Jiwoong Jeon</h4><div class="deg">Ph.D. Course</div></div></div><div class="m-tags"><span class="m-tag">#SOFC</span><span class="m-tag">#ESB</span></div></div>
+      </div>
+    </div>
+
+    <div class="member-panel" id="mem-alumni">
+      <div class="alumni-banner">
+        <h3>Alumni Placement Network</h3>
+        <p>RECSS Lab alumni serve as university faculty and R&amp;D leaders across global energy, mobility, battery, and national research institutions.</p>
+        <div class="alumni-logos">
+          <span class="org-pill">University Faculty</span>
+          <span class="org-pill">Hyundai Motor Group</span>
+          <span class="org-pill">Samsung SDI / Electronics</span>
+          <span class="org-pill">LG Energy Solution</span>
+          <span class="org-pill">SK On</span>
+          <span class="org-pill">KIST / National Labs</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Facilities -->
+  <section class="block" id="facilities">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">Infrastructure</div>
+        <h2>Facilities &amp; Equipment (30+ Rigs)</h2>
+      </div>
+    </div>
+    <div class="pill-tabs">
+      <button class="pill-tab active" onclick="filterFac('all', this)">All Equipment</button>
+      <button class="pill-tab" onclick="filterFac('fab', this)">Fabrication &amp; Deposition</button>
+      <button class="pill-tab" onclick="filterFac('test', this)">Cell &amp; Stack Testing</button>
+      <button class="pill-tab" onclick="filterFac('ana', this)">Characterization &amp; HPC</button>
+    </div>
+    <div class="fac-grid" id="facGrid"></div>
+  </section>
+
+  <!-- 5. Lectures (Preserved per Lab Meeting 07:36 for Prof. Kim's Course Materials!) -->
+  <section class="block" id="lectures">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">Course Materials</div>
+        <h2>Lectures (Undergraduate &amp; Graduate)</h2>
+        <p class="sec-sub">Dedicated course boards for Prof. Young-Beom Kim's undergraduate and graduate lecture materials.</p>
+      </div>
+    </div>
+    <div class="pill-tabs">
+      <button class="pill-tab active" onclick="switchLec('grad', this)">Graduate Courses</button>
+      <button class="pill-tab" onclick="switchLec('under', this)">Undergraduate Courses</button>
+    </div>
+    <div class="lec-box active" id="lec-grad">
+      <div class="lec-row"><span class="lec-code">GRAD</span><span class="lec-title">[Fuel Cell Engineering] Lecture Notes &amp; Multiphysics Modeling Slides</span><span class="lec-date">Course Board →</span></div>
+      <div class="lec-row"><span class="lec-code">GRAD</span><span class="lec-title">[Advanced Renewable Energy Conversion] Hydrogen &amp; Electrochemical Energy Systems</span><span class="lec-date">Course Board →</span></div>
+    </div>
+    <div class="lec-box" id="lec-under">
+      <div class="lec-row"><span class="lec-code">UNDER</span><span class="lec-title">[Mechanical Engineering Materials] Materials Science — Lecture Materials</span><span class="lec-date">Course Board →</span></div>
+      <div class="lec-row"><span class="lec-code">UNDER</span><span class="lec-title">[Thermodynamics &amp; Energy Engineering] Undergraduate Course Handouts &amp; Solutions</span><span class="lec-date">Course Board →</span></div>
+    </div>
+  </section>
+
+  <!-- 6. News & Lab Life -->
+  <section class="block" id="news">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">Our Life</div>
+        <h2>News &amp; Lab Gallery</h2>
+      </div>
+    </div>
+    <div class="news-life-grid">
+      <div class="news-box">
+        <h3>Latest News</h3>
+        <div class="news-row"><span class="news-date">2026.11</span><span class="news-title">JMCA 2026 paper published on sulfide all-solid-state battery degradation</span></div>
+        <div class="news-row"><span class="news-date">2026.09</span><span class="news-title">2027 Spring/Fall Graduate &amp; Undergraduate Intern Recruiting Open</span></div>
+        <div class="news-row"><span class="news-date">2026.08</span><span class="news-title">IITP AX-AI Fusion Graduate School &amp; Mona Electric Project Kickoff</span></div>
+        <div class="news-row"><span class="news-date">2026.06</span><span class="news-title">BRL Basic Research Lab &amp; RISE Future Mobility Projects Awarded</span></div>
+      </div>
+      <div class="gallery-grid">
+        <div class="gal-card"><div class="gal-thumb">International Conference<br />Presentations</div><div class="gal-cap">2026 Fall Symposium<small>2026.10 · RECSS Team</small></div></div>
+        <div class="gal-card"><div class="gal-thumb">RECSS Workshop &amp;<br />Year-End Homecoming</div><div class="gal-cap">2026 BRL Workshop &amp; Alumni<small>2026.12 · Seoul</small></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Contact Us Banner -->
+  <section class="block" id="contact">
+    <div class="contact-banner">
+      <div>
+        <div class="sec-kicker" style="color:var(--accent-soft);">Join Us &amp; Contact</div>
+        <h2>Build the Future of Clean Hydrogen &amp; Energy Storage</h2>
+        <p>For M.S., Ph.D., Integrated Ph.D., Postdoctoral, Undergraduate Intern applications, or industry collaborations, please contact us via email.</p>
+        <a href="mailto:ybkim@hanyang.ac.kr?subject=[RECSS Lab Application]" class="btn-primary" style="display:inline-block;">Apply via Email →</a>
+      </div>
+      <div class="contact-cards">
+        <div class="c-mini">
+          <strong>Prof. Office (#808)</strong>
+          Koo Jakyum Mechanical Eng. Bldg. #808<br />
+          ybkim@hanyang.ac.kr · +82-2-2220-0544
+        </div>
+        <div class="c-mini">
+          <strong>RECSS Lab (#703)</strong>
+          222 Wangsimni-ro, Seongdong-gu, Seoul 04763<br />
+          Lab Rep: chung1013@hanyang.ac.kr
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="foot-inner">
+      <div><strong>RECSS LAB</strong> · Department of Mechanical Engineering, Hanyang University (#703 Lab / #808 Prof. Office)</div>
+      <div>© 2026 Renewable Energy Conversion and Storage Systems Laboratory. All Rights Reserved.</div>
+    </div>
+  </footer>
+
+  <script>
+
+    function switchResearch(key, btn) {
+      btn.parentElement.querySelectorAll('.pill-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.research-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById('res-' + key).classList.add('active');
+    }
+    function switchPubCat(cat, btn) {
+      document.querySelectorAll('#pubCatTabs .pill-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.pub-cat-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById('pub-cat-' + cat).classList.add('active');
+    }
+    function switchMemberTab(key, btn) {
+      btn.parentElement.querySelectorAll('.pill-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.member-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById('mem-' + key).classList.add('active');
+    }
+    function switchLec(key, btn) {
+      btn.parentElement.querySelectorAll('.pill-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.lec-box').forEach(p => p.classList.remove('active'));
+      document.getElementById('lec-' + key).classList.add('active');
+    }
+
+    const PUBS = [
+      { year: '2026', title: 'Decoding two-stage degradation pathways in sulfide all-solid-state batteries with Ni-rich cathodes', journal: 'Journal of Materials Chemistry A', authors: ['Sunmin Kim', 'Minji Kim', 'Jonghyuk Lee', 'Hyojun Ahn', 'Insuk Song', 'Young-Beom Kim*'], doi: 'https://doi.org/' },
+      { year: '2025', title: 'Optimizing Thickness of Selective-Patterned Gas Diffusion Layers in Polymer Electrolyte Membrane Fuel Cell Through Numerical Analysis', journal: 'Int. J. Precis. Eng. Manuf.-Green Tech.', authors: ['Jonghyun Son', 'Fritz B. Prinz', 'Young-Beom Kim*'], doi: 'https://doi.org/' },
+      { year: '2024', title: 'Atomic layer deposited interfacial buffer layers for high-durability intermediate-temperature solid oxide fuel cells', journal: 'Journal of Power Sources', authors: ['Miju Koo', 'Jisung Yoon', 'Young-Beom Kim*'], doi: 'https://doi.org/' },
+      { year: '2024', title: 'Multiscale heat and mass transport analysis of high-current-density PEMFC stacks under low-humidity operating regimes', journal: 'International Journal of Hydrogen Energy', authors: ['Seonggeun Park', 'Chunghyun Kim', 'Young-Beom Kim*'], doi: 'https://doi.org/' }
+    ];
+    let selectedYear = 'all';
+    function filterYear(yr, btn) {
+      selectedYear = yr;
+      document.querySelectorAll('#yearTabs .pill-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderPubs();
+    }
+    function renderPubs() {
+      const q = (document.getElementById('pubSearchInput').value || '').toLowerCase().trim();
+      const filtered = PUBS.filter(p => (selectedYear === 'all' || p.year === selectedYear) && (!q || p.title.toLowerCase().includes(q) || p.journal.toLowerCase().includes(q) || p.authors.join(' ').toLowerCase().includes(q)));
+      document.getElementById('pubCount').textContent = `Showing ${filtered.length} published sample entries (120+ full archive)`;
+      document.getElementById('pubList').innerHTML = filtered.map(p => `
+        <article class="pub-item">
+          <div class="pub-year-badge">${p.year}</div>
+          <div class="pub-meta">
+            <h4>${p.title}</h4>
+            <div class="pub-journal">${p.journal}</div>
+            <div class="author-chips">${p.authors.map(a => `<span class="chip ${a.includes('*') ? 'pi' : ''}">${a}</span>`).join('')}</div>
+          </div>
+          <a href="${p.doi}" target="_blank" rel="noopener" class="doi-btn">DOI ↗</a>
+        </article>
+      `).join('') || '<p style="opacity:0.6; padding:12px;">No matching publications found.</p>';
+    }
+
+    const FACS = [
+      { cat: 'fab', label: 'Fabrication & Deposition', name: 'Atomic Layer Deposition (ALD) System', desc: 'Sub-nm conformal oxide & metal interfacial thin-film coating.' },
+      { cat: 'fab', label: 'Fabrication & Deposition', name: 'Intense Pulsed Light (Flash) Sintering', desc: 'Millisecond photonic sintering for ceramic bilayer electrolytes.' },
+      { cat: 'fab', label: 'Fabrication & Deposition', name: 'RF / DC Magnetron Sputtering System', desc: 'Multi-target thin-film cathode, anode, and barrier deposition.' },
+      { cat: 'test', label: 'Cell & Stack Testing', name: 'PEMFC Single-Cell & Stack Test Station', desc: 'Automated flow, humidification, back-pressure & durability cycling.' },
+      { cat: 'test', label: 'Cell & Stack Testing', name: 'High-Temperature SOFC / SOEC Test Rig', desc: 'Multi-channel furnace rigs with H₂, steam & syngas feeding.' },
+      { cat: 'test', label: 'Cell & Stack Testing', name: 'All-Solid-State Battery Pressurized Cycler', desc: 'Glove-box integrated stack-pressure electrochemical cycling.' },
+      { cat: 'ana', label: 'Characterization & HPC', name: 'Potentiostat / Galvanostat & EIS Analyzer', desc: 'Impedance spectroscopy (DRT/EIS) for kinetic & ohmic separation.' },
+      { cat: 'ana', label: 'Characterization & HPC', name: 'Ar-Filled Inert Glove Box & Furnaces', desc: 'Moisture/O₂-controlled sulfide solid-state cell assembly (< 0.1 ppm).' },
+      { cat: 'ana', label: 'Characterization & HPC', name: 'Multiphysics CFD & AI HPC Workstations', desc: 'ANSYS Fluent C-UDF 3D modeling and PyTorch AI-PHM training.' }
+    ];
+    function filterFac(cat, btn) {
+      btn.parentElement.querySelectorAll('.pill-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const items = cat === 'all' ? FACS : FACS.filter(f => f.cat === cat);
+      document.getElementById('facGrid').innerHTML = items.map(f => `
+        <div class="fac-card"><span class="fac-cat">${f.label}</span><h4>${f.name}</h4><p>${f.desc}</p></div>
+      `).join('');
+    }
+    renderPubs();
+    filterFac('all', document.querySelector('#facilities .pill-tab'));
+
+
+    let curSlide = 0;
+    const slides = document.querySelectorAll('.hero-slide');
+    const bgImgs = document.querySelectorAll('.hero-bg-img');
+    const dots = document.querySelectorAll('.dot');
+    function goSlide(idx) {
+      curSlide = (idx + slides.length) % slides.length;
+      slides.forEach((s, i) => s.classList.toggle('active', i === curSlide));
+      bgImgs.forEach((im, i) => im.classList.toggle('active', i === curSlide));
+      dots.forEach((d, i) => d.classList.toggle('active', i === curSlide));
+      document.getElementById('slideCounter').textContent = `0${curSlide + 1} / 0${slides.length}`;
+    }
+    // Auto-advance every 3 seconds; manual navigation restarts the timer
+    let autoTimer = null;
+    function restartAuto() {
+      if (autoTimer) clearInterval(autoTimer);
+      autoTimer = setInterval(() => goSlide(curSlide + 1), 3000);
+    }
+    function stepSlide(delta) { goSlide(curSlide + delta); restartAuto(); }
+    document.querySelectorAll('.dot').forEach(d => d.addEventListener('click', restartAuto));
+    restartAuto();
+
+  </script>
+</body>
+</html>
